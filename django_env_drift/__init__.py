@@ -20,8 +20,10 @@ PLATFORM_VARIABLES = (
     'LD_LIBRARY_PATH', 'LIBRARY_PATH', 'CPATH', 'CPPPATH', 'INCLUDE_PATH', 'PKG_CONFIG_PATH',
     # read by manage.py and wsgi.py before settings exist
     'DJANGO_SETTINGS_MODULE',
-    # Python and Node buildpacks, and gunicorn
-    'PYTHON*', 'NODE_*', 'WEB_CONCURRENCY*', 'FORWARDED_ALLOW_IPS', 'GUNICORN_CMD_ARGS',
+    # Python buildpack, and gunicorn
+    'PYTHON*', 'WEB_CONCURRENCY*', 'FORWARDED_ALLOW_IPS', 'GUNICORN_CMD_ARGS',
+    # Node buildpack, whose WEB_CONCURRENCY.sh the Python buildpack replaces when it runs later
+    'NODE_*', 'MEMORY_AVAILABLE', 'WEB_MEMORY', 'pnpm_config_verify_deps_before_run',
     # Heroku, including dyno metadata and add-ons' extra copies of their URLs
     'DYNO', 'DYNO_RAM', 'PORT', 'STACK', 'HEROKU_*',
     # Scalingo
