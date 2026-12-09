@@ -10,11 +10,11 @@ noting `NAME_FILE` and `NAME` in the one `asked` set the command consults.
 
 ## Other platforms
 
-`PLATFORM_VARIABLES` covers Heroku and Scalingo, whose variables were seen on running containers.
+`PLATFORM_VARIABLES` covers Heroku and Scalingo, whose variables were seen on running containers or read in their buildpacks.
 Kubernetes adds `<SERVICE>_SERVICE_HOST`, `<SERVICE>_PORT_<N>_TCP` and the like for every service in the namespace,
 too many and too varied for `ENV_DRIFT_IGNORE` by hand;
 Fly.io, Render and Railway each add a prefix of their own.
-Add each from a real container's environment, not from memory.
+Add each from a real container's environment or the platform's source, not from memory.
 
 ## PyPI
 
